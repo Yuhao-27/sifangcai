@@ -147,7 +147,10 @@ app.addEventListener("click", e => {
   else if (el.dataset.move) {
     step += Number(el.dataset.move);
     if (step > r.steps.length) leaveCook(r);
-    else drawCook(r);
+    else {
+      drawCook(r);
+      app.querySelector('[data-move="1"]').focus({ preventScroll: true });   // 键盘和读屏用户不会丢失位置
+    }
   } else if (el.dataset.exit !== undefined) { e.preventDefault(); leaveCook(r); }
 });
 route();
